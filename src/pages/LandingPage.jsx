@@ -5,76 +5,85 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Check,
+  CheckCircle2,
+  Code2,
   GraduationCap,
   Lightbulb,
   Menu,
   MessageCircle,
+  Search,
   Sparkles,
   Users,
   X,
-  CheckCircle2,
 } from "lucide-react";
-import "../App.css";
+import "../styles/landing-page.css";
 
-const features = [
-  {
-    number: "01",
-    icon: Users,
-    tag: "SMART MATCHING",
-    title: "Find your kind of people.",
-    description:
-      "Meet students with skills you want to learn and interests that match what you can teach.",
-    color: "feature-sage",
-  },
-  {
-    number: "02",
-    icon: MessageCircle,
-    tag: "PRIVATE MESSAGING",
-    title: "Turn questions into conversations.",
-    description:
-      "Connect directly, exchange ideas, and get help from fellow students in a friendly space.",
-    color: "feature-cream",
-  },
-  {
-    number: "03",
-    icon: BookOpen,
-    tag: "STUDY GROUPS",
-    title: "Make learning a team sport.",
-    description:
-      "Find your study circle, explore shared interests, and make progress together.",
-    color: "feature-lime",
-  },
+const navLinks = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "How it works", href: "#how-it-works" },
+  { label: "Features", href: "#features" },
 ];
 
 const steps = [
   {
     number: "01",
-    title: "Show what you know",
+    icon: GraduationCap,
+    title: "Create your profile",
     description:
-      "Build your student profile and add the subjects, skills, and topics you can teach.",
-    icon: Lightbulb,
+      "Introduce yourself, add your academic background, and share the skills you can teach and want to learn.",
+    tag: "START WITH YOU",
   },
   {
     number: "02",
-    title: "Find what you need",
+    icon: Search,
+    title: "Discover your match",
     description:
-      "Discover students who can help you learn and who are looking for your knowledge.",
-    icon: Users,
+      "Explore students whose teaching skills and learning interests complement your own.",
+    tag: "FIND YOUR PEOPLE",
   },
   {
     number: "03",
-    title: "Start your loop",
+    icon: MessageCircle,
+    title: "Connect and learn",
     description:
-      "Connect, exchange knowledge, and grow through shared learning experiences.",
-    icon: Sparkles,
+      "Send a message, exchange ideas, and help each other make progress.",
+    tag: "GROW TOGETHER",
   },
 ];
 
-const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Our idea", href: "#about" },
-  { label: "How it works", href: "#how-it-works" },
-  { label: "Features", href: "#features" },
+const features = [
+  {
+    number: "01",
+    icon: Users,
+    tag: "SKILL MATCHING",
+    title: "Find the right learning partner.",
+    description:
+      "Discover students who can teach what you want to learn and who want to learn what you know.",
+    color: "feature-sage",
+    label: "MEANINGFUL CONNECTIONS",
+  },
+  {
+    number: "02",
+    icon: Lightbulb,
+    tag: "HELP REQUESTS",
+    title: "Ask questions. Share knowledge.",
+    description:
+      "Post the topics you need help with and connect with students who can share their knowledge.",
+    color: "feature-cream",
+    label: "LEARNING GOES BOTH WAYS",
+  },
+  {
+    number: "03",
+    icon: MessageCircle,
+    tag: "PRIVATE MESSAGING",
+    title: "Turn introductions into conversations.",
+    description:
+      "Talk directly with other students, discuss ideas, and make learning more collaborative.",
+    color: "feature-lime",
+    label: "LEARN THROUGH CONNECTION",
+  },
 ];
 
 function Brand({ footer = false }) {
@@ -90,7 +99,7 @@ function Brand({ footer = false }) {
   );
 }
 
-function App() {
+function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
@@ -126,7 +135,7 @@ function App() {
               href="/register"
               onClick={closeMenu}
             >
-              Join SkillLoop <ArrowUpRight size={16} />
+              Get started <ArrowUpRight size={16} />
             </a>
           </div>
         </nav>
@@ -138,21 +147,21 @@ function App() {
           <div className="hero-copy">
             <div className="eyebrow">
               <span className="eyebrow-dot" />
-              THE STUDENT LEARNING COMMUNITY
+              A STUDENT-POWERED LEARNING COMMUNITY
             </div>
 
             <h1>
-              Learn something.
+              Your knowledge
               <br />
-              <em>Share something.</em>
+              has <em>power.</em>
               <br />
-              Grow together<span className="hero-period">.</span>
+              Pass it on<span className="hero-period">.</span>
             </h1>
 
             <p className="hero-description">
-              Everyone has something to teach and something to learn.
-              Find your people, exchange knowledge, and make your
-              student journey a little more connected.
+              Learn from students who know what you want to learn. Share what
+              you know with someone who needs it. SkillLoop brings students
+              together through the power of shared knowledge.
             </p>
 
             <div className="hero-actions">
@@ -161,17 +170,14 @@ function App() {
                 <ArrowUpRight size={17} />
               </a>
               <a href="#how-it-works" className="button button-outline">
-                Discover how it works
+                Explore how it works
                 <ArrowDown size={15} />
               </a>
             </div>
 
             <div className="hero-trust">
-              <div className="trust-avatars" aria-hidden="true">
-                <span>B</span>
-                <span>A</span>
-                <span>S</span>
-                <span>+</span>
+              <div className="trust-icon">
+                <Users size={19} />
               </div>
               <p>
                 Built around students.
@@ -181,75 +187,94 @@ function App() {
           </div>
 
           <div className="hero-visual">
-            <div className="hero-art-card">
-              <div className="art-topline">
-                <span>LEARN · SHARE · REPEAT</span>
-                <Sparkles size={17} />
+            <div className="hero-visual-label">
+              <span>THE POWER OF PEER LEARNING</span>
+              <Sparkles size={17} />
+            </div>
+
+            <div className="learning-board">
+              <div className="board-heading">
+                <div>
+                  <span className="board-overline">YOUR LEARNING SPACE</span>
+                  <h3>Knowledge connects us.</h3>
+                </div>
+                <span className="board-status">
+                  <span /> ACTIVE
+                </span>
               </div>
 
-              <div className="art-scene">
-                <div className="scene-sun" />
-                <div className="scene-circle scene-circle-one" />
-                <div className="scene-circle scene-circle-two" />
+              <div className="board-illustration">
+                <div className="illustration-grid" />
+                <div className="illustration-orbit orbit-a" />
+                <div className="illustration-orbit orbit-b" />
+                <div className="illustration-sun" />
 
-                <div className="scene-book book-one" />
-                <div className="scene-book book-two" />
+                <div className="academic-symbol symbol-book">
+                  <BookOpen size={24} />
+                </div>
+                <div className="academic-symbol symbol-code">
+                  <Code2 size={24} />
+                </div>
+                <div className="academic-symbol symbol-light">
+                  <Lightbulb size={23} />
+                </div>
 
-                <div className="student student-one">
-                  <div className="student-head">
-                    <div className="student-hair" />
-                    <div className="student-face" />
+                <div className="learning-people">
+                  <div className="person person-left">
+                    <div className="person-hair hair-left" />
+                    <div className="person-face face-left" />
+                    <div className="person-body body-left" />
                   </div>
-                  <div className="student-body body-one">
-                    <span className="body-arm arm-one" />
+                  <div className="person person-right">
+                    <div className="person-hair hair-right" />
+                    <div className="person-face face-right" />
+                    <div className="person-body body-right" />
                   </div>
                 </div>
 
-                <div className="student student-two">
-                  <div className="student-head">
-                    <div className="student-hair hair-two" />
-                    <div className="student-face" />
-                  </div>
-                  <div className="student-body body-two">
-                    <span className="body-arm arm-two" />
-                  </div>
+                <div className="illustration-desk">
+                  <span />
                 </div>
 
-                <div className="study-table">
-                  <div className="table-top" />
-                  <div className="table-leg table-leg-one" />
-                  <div className="table-leg table-leg-two" />
+                <div className="board-note note-one">
+                  <span className="note-icon">
+                    <BookOpen size={15} />
+                  </span>
+                  <span>
+                    <strong>Share your skills</strong>
+                    <small>Everyone knows something</small>
+                  </span>
                 </div>
 
-                <div className="art-sparkle sparkle-one">✳</div>
-                <div className="art-sparkle sparkle-two">✦</div>
-                <div className="art-sparkle sparkle-three">✳</div>
+                <div className="board-note note-two">
+                  <span className="note-icon note-icon-dark">
+                    <Users size={15} />
+                  </span>
+                  <span>
+                    <strong>Find your match</strong>
+                    <small>Learn from each other</small>
+                  </span>
+                </div>
               </div>
 
-              <div className="art-bottomline">
-                <span>A COMMUNITY OF SHARED KNOWLEDGE</span>
-                <span>01 — 03</span>
+              <div className="board-bottom">
+                <span>LEARN</span>
+                <ArrowRight size={14} />
+                <span>SHARE</span>
+                <ArrowRight size={14} />
+                <span>GROW</span>
               </div>
             </div>
 
-            <div className="floating-note floating-note-top">
-              <span className="floating-note-icon">
-                <BookOpen size={17} />
+            <div className="floating-skill-card">
+              <span className="floating-card-icon">
+                <Code2 size={18} />
               </span>
-              <span>
-                <strong>What can you teach?</strong>
-                <small>Your knowledge matters.</small>
-              </span>
-            </div>
-
-            <div className="floating-note floating-note-bottom">
-              <span className="floating-note-icon note-icon-olive">
-                <Users size={17} />
-              </span>
-              <span>
-                <strong>Find your study circle</strong>
-                <small>Better, together.</small>
-              </span>
+              <div>
+                <strong>JavaScript</strong>
+                <small>A skill worth sharing</small>
+              </div>
+              <CheckCircle2 size={17} />
             </div>
 
             <div className="hero-decoration hero-decoration-one" />
@@ -257,7 +282,7 @@ function App() {
           </div>
 
           <div className="hero-bottom-label">
-            <span>YOUR SKILLS HAVE A PLACE HERE</span>
+            <span>EVERY STUDENT HAS SOMETHING TO SHARE</span>
             <span>SCROLL TO EXPLORE ↓</span>
           </div>
         </section>
@@ -272,43 +297,76 @@ function App() {
 
           <div className="about-grid">
             <div className="about-heading">
-              <p className="eyebrow">A LITTLE HELP GOES A LONG WAY</p>
+              <p className="eyebrow">LEARNING IS BETTER TOGETHER</p>
               <h2>
-                The best lessons
+                Not just
                 <br />
-                can come from
+                what you learn.
                 <br />
-                <em>each other.</em>
+                <em>Who you learn with.</em>
               </h2>
             </div>
 
             <div className="about-copy">
               <p className="about-lead">
-                What if finding academic help was as easy as finding a
-                fellow student?
+                Imagine a campus where every student can be both a learner
+                and a teacher.
               </p>
               <p>
-                SkillLoop is a student peer-to-peer learning platform
-                where knowledge moves both ways. Students can share
-                what they know, discover what they want to learn, and
-                connect with people who can help them grow.
+                SkillLoop is a peer-to-peer learning platform designed to
+                connect students through their skills and interests. Whether
+                you need help with a subject or have knowledge to share, you
+                can find someone whose learning journey complements yours.
               </p>
               <a href="#features" className="inline-link">
-                Explore what you can do <ArrowRight size={16} />
+                Discover the platform <ArrowRight size={16} />
               </a>
             </div>
           </div>
 
           <div className="about-highlight">
             <div className="highlight-symbol">
-              <Sparkles size={29} />
+              <Sparkles size={27} />
             </div>
             <div>
-              <span>OUR BELIEF</span>
+              <span>THE SKILLLOOP IDEA</span>
               <p>
-                You don't need to know everything.
+                You don't have to know everything.
                 <strong> You just need something worth sharing.</strong>
               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ACADEMIC STRIP */}
+        <section className="academic-section section-pad">
+          <div className="academic-heading">
+            <span className="academic-line" />
+            <span>LEARNING HAS NO ONE-WAY STREET</span>
+            <span className="academic-line" />
+          </div>
+
+          <div className="academic-grid">
+            <div className="academic-item">
+              <BookOpen size={24} />
+              <div>
+                <strong>Learn</strong>
+                <span>Explore new knowledge</span>
+              </div>
+            </div>
+            <div className="academic-item">
+              <Lightbulb size={24} />
+              <div>
+                <strong>Teach</strong>
+                <span>Share what you know</span>
+              </div>
+            </div>
+            <div className="academic-item">
+              <Users size={24} />
+              <div>
+                <strong>Connect</strong>
+                <span>Meet fellow learners</span>
+              </div>
             </div>
           </div>
         </section>
@@ -319,14 +377,14 @@ function App() {
             <div>
               <p className="eyebrow">YOUR JOURNEY STARTS HERE</p>
               <h2>
-                Three little steps.
+                Three simple steps.
                 <br />
-                <em>A whole lot of growth.</em>
+                <em>Endless possibilities.</em>
               </h2>
             </div>
             <p className="section-side-copy">
-              Learning together doesn't have to be complicated.
-              Start with what you know and discover where it takes you.
+              Start with what you know, discover what you need, and connect
+              with students who can help you move forward.
             </p>
           </div>
 
@@ -339,9 +397,10 @@ function App() {
                   <div className="step-card-top">
                     <span className="step-number">{step.number}</span>
                     <span className="step-icon">
-                      <Icon size={22} strokeWidth={1.7} />
+                      <Icon size={23} strokeWidth={1.7} />
                     </span>
                   </div>
+                  <span className="step-tag">{step.tag}</span>
                   <h3>{step.title}</h3>
                   <p>{step.description}</p>
                   <span className="step-bottom-line" />
@@ -355,14 +414,17 @@ function App() {
         <section className="features-section section-pad" id="features">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">THE SKILLLOOP EXPERIENCE</p>
+              <p className="eyebrow">WHAT MAKES SKILLLOOP DIFFERENT</p>
               <h2>
-                Learning looks
+                Your learning.
                 <br />
-                <em>better together.</em>
+                <em>Your community.</em>
               </h2>
             </div>
-            
+            <p className="section-side-copy">
+              A space designed to make student-to-student learning easier,
+              more accessible, and more connected.
+            </p>
           </div>
 
           <div className="features-grid">
@@ -380,38 +442,36 @@ function App() {
                   </div>
 
                   <div className="feature-icon">
-                    <Icon size={29} strokeWidth={1.6} />
+                    <Icon size={28} strokeWidth={1.7} />
                   </div>
 
                   <span className="feature-tag">{feature.tag}</span>
                   <h3>{feature.title}</h3>
                   <p>{feature.description}</p>
 
+                  <div className="feature-footer">
+                    <span>{feature.label}</span>
+                    <Check size={15} />
+                  </div>
+
                   <div className="feature-decoration">
-                    <Icon size={84} strokeWidth={0.8} />
+                    <Icon size={100} strokeWidth={0.8} />
                   </div>
                 </article>
               );
             })}
           </div>
-
-          <div className="feature-footer">
-            <span>ONE COMMUNITY. MANY WAYS TO GROW.</span>
-            <span>MADE FOR STUDENTS, BY STUDENTS.</span>
-          </div>
         </section>
 
-        {/* PHILOSOPHY */}
+        {/* QUOTE */}
         <section className="quote-section">
           <div className="quote-inner">
             <span className="quote-mark">“</span>
             <p className="eyebrow">A THOUGHT WORTH SHARING</p>
             <blockquote>
-              The more we share
+              Knowledge grows
               <br />
-              what we know, the more
-              <br />
-              <em>we all grow.</em>
+              when it is <em>shared.</em>
             </blockquote>
             <div className="quote-bottom">
               <span />
@@ -427,20 +487,20 @@ function App() {
         <section className="join-section section-pad" id="join">
           <div className="join-card">
             <div className="join-content">
-              <p className="eyebrow">YOUR PEOPLE ARE OUT THERE</p>
+              <p className="eyebrow">YOUR LEARNING COMMUNITY AWAITS</p>
               <h2>
-                Come for the
+                Bring your
                 <br />
-                learning. Stay for
+                skills. Find your
                 <br />
-                <em>the connections.</em>
+                <em>people.</em>
               </h2>
               <p>
-                Your next learning partner could be just one
-                conversation away. Make that first conversation.
+                Your next learning partner could be one conversation away.
+                Create your profile and start connecting.
               </p>
               <a href="/register" className="button button-light">
-                Be part of SkillLoop <ArrowUpRight size={17} />
+                Join SkillLoop <ArrowUpRight size={17} />
               </a>
             </div>
 
@@ -471,20 +531,23 @@ function App() {
           <div className="footer-links">
             <div>
               <span>EXPLORE</span>
-              <a href="#about">Our idea</a>
+              <a href="#about">About SkillLoop</a>
               <a href="#how-it-works">How it works</a>
               <a href="#features">Features</a>
             </div>
             <div>
               <span>GET STARTED</span>
-              <a href="/register">Join SkillLoop</a>
+              <a href="/register">Create an account</a>
+              <a href="/login">Log in</a>
               <a href="#home">Back to top ↑</a>
             </div>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} SkillLoop. All rights reserved.</span>
+          <span>
+            © {new Date().getFullYear()} SkillLoop. All rights reserved.
+          </span>
           <span>MADE FOR STUDENTS, BY STUDENTS.</span>
         </div>
       </footer>
@@ -492,4 +555,4 @@ function App() {
   );
 }
 
-export default App;
+export default LandingPage;

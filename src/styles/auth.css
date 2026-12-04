@@ -107,8 +107,8 @@
   margin: auto 0;
 }
 
-.eyebrow,
-.form-kicker {
+.auth-page .eyebrow,
+.auth-page.form-kicker {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -844,4 +844,68 @@
   .progress-item {
     font-size: 9px;
   }
+}
+ .registration-success {
+  text-align: center;
+  padding: 45px 0;
+}
+
+.success-icon {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eaf0e4;
+  color: #4d6849;
+}
+
+.registration-success h2 {
+  margin: 14px 0;
+}
+
+.registration-success > p {
+  color: #777;
+  line-height: 1.7;
+}
+
+.demo-notice {
+  margin: 25px 0;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f5f6f1;
+  text-align: left;
+}
+
+.demo-notice strong {
+  color: #4d6849;
+}
+
+.demo-notice p {
+  margin-bottom: 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.registration-success .auth-submit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.form-success-message {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  background: #edf4e9;
+  color: #4d6849;
+  font-size: 14px;
+  line-height: 1.5;
 }

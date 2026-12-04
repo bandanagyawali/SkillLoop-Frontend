@@ -16,6 +16,7 @@ import {
   School,
   X,
 } from "lucide-react";
+
 import "../styles/auth.css";
 
 const universityData = {
@@ -84,18 +85,21 @@ const skillSuggestions = [
 
 function RegisterPage() {
   const [step, setStep] = useState(1);
+
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
   const [error, setError] = useState("");
+
   const [teachingInput, setTeachingInput] = useState("");
   const [learningInput, setLearningInput] = useState("");
-
+const [successMessage, setSuccessMessage] = useState("");
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
     password: "",
     confirmPassword: "",
-    university: "Bright Future University",
+    university: "BrightFuture University",
     school: "",
     department: "",
     semester: "",
@@ -103,6 +107,7 @@ function RegisterPage() {
     learningInterests: [],
   });
 
+  // Update form fields
   function updateField(name, value) {
     setFormData((previous) => ({
       ...previous,
@@ -110,6 +115,7 @@ function RegisterPage() {
     }));
   }
 
+  // Update school and reset department
   function handleSchoolChange(event) {
     setFormData((previous) => ({
       ...previous,
@@ -118,18 +124,20 @@ function RegisterPage() {
     }));
   }
 
+  // Add custom teaching or learning skill
   function addTag(type, value, clearInput) {
     const cleanValue = value.trim();
 
     if (!cleanValue) return;
 
-    const field = type === "teach" ? "teachingSkills" : "learningInterests";
+    const field =
+      type === "teach" ? "teachingSkills" : "learningInterests";
 
-    if (
-      formData[field].some(
-        (item) => item.toLowerCase() === cleanValue.toLowerCase()
-      )
-    ) {
+    const alreadyExists = formData[field].some(
+      (item) => item.toLowerCase() === cleanValue.toLowerCase()
+    );
+
+    if (alreadyExists) {
       clearInput("");
       return;
     }
@@ -138,8 +146,10 @@ function RegisterPage() {
     clearInput("");
   }
 
+  // Remove selected skill
   function removeTag(type, value) {
-    const field = type === "teach" ? "teachingSkills" : "learningInterests";
+    const field =
+      type === "teach" ? "teachingSkills" : "learningInterests";
 
     updateField(
       field,
@@ -147,17 +157,22 @@ function RegisterPage() {
     );
   }
 
-  function toggleSuggestion(skill) {
-    const alreadyTeaching = formData.teachingSkills.includes(skill);
+  // Toggle suggested skills independently
+  function toggleSuggestion(type, skill) {
+    const field =
+      type === "teach" ? "teachingSkills" : "learningInterests";
+
+    const alreadySelected = formData[field].includes(skill);
 
     updateField(
-      "teachingSkills",
-      alreadyTeaching
-        ? formData.teachingSkills.filter((item) => item !== skill)
-        : [...formData.teachingSkills, skill]
+      field,
+      alreadySelected
+        ? formData[field].filter((item) => item !== skill)
+        : [...formData[field], skill]
     );
   }
 
+  // Validate current step
   function validateStep() {
     setError("");
 
@@ -169,6 +184,13 @@ function RegisterPage() {
         !formData.confirmPassword
       ) {
         setError("Please complete all account details.");
+        return false;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!emailPattern.test(formData.email.trim())) {
+        setError("Please enter a valid email address.");
         return false;
       }
 
@@ -184,7 +206,11 @@ function RegisterPage() {
     }
 
     if (step === 2) {
-      if (!formData.school || !formData.department || !formData.semester) {
+      if (
+        !formData.school ||
+        !formData.department ||
+        !formData.semester
+      ) {
         setError("Please complete your university details.");
         return false;
       }
@@ -193,39 +219,36 @@ function RegisterPage() {
     return true;
   }
 
+  // Move to the next step
   function goNext() {
     if (!validateStep()) return;
-    setStep((previous) => Math.min(previous + 1, 3));
+
+    setError("");
+
+    if (step < 3) {
+      setStep((previous) => previous + 1);
+    }
   }
 
+  // Return to the previous step
   function goBack() {
     setError("");
     setStep((previous) => Math.max(previous - 1, 1));
   }
 
+  // Final step: frontend demo only
   function handleSubmit(event) {
-    event.preventDefault();
+  event.preventDefault();
 
-    if (!validateStep()) return;
+  if (step !== 3) return;
 
-    const registrationData = {
-      fullName: formData.fullName.trim(),
-      email: formData.email.trim(),
-      password: formData.password,
-      university: formData.university,
-      school: formData.school,
-      department: formData.department,
-      semester: formData.semester,
-      teachingSkills: formData.teachingSkills,
-      learningInterests: formData.learningInterests,
-    };
+  if (!validateStep()) return;
 
-    console.log("SkillLoop registration data:", registrationData);
-    setError(
-      "Your registration details are ready. Account creation will be connected to the backend next."
-    );
-  }
-
+  setError("");
+  setSuccessMessage(
+    "Registration not completed! Your profile wont be saved as the backend is not connected."
+  ); 
+}
   return (
     <main className="auth-page register-page">
       <div className="auth-topbar">
@@ -233,7 +256,10 @@ function RegisterPage() {
           <span className="brand-mark">
             <GraduationCap size={22} />
           </span>
-          <span>skill<span>loop</span></span>
+
+          <span>
+            skill<span>loop</span>
+          </span>
         </Link>
 
         <Link to="/" className="back-home">
@@ -262,7 +288,10 @@ function RegisterPage() {
 
           <div className="intro-points">
             <div>
-              <span className="intro-icon"><BookOpen size={19} /></span>
+              <span className="intro-icon">
+                <BookOpen size={19} />
+              </span>
+
               <div>
                 <strong>Share your knowledge</strong>
                 <small>Help someone understand what you know.</small>
@@ -270,7 +299,10 @@ function RegisterPage() {
             </div>
 
             <div>
-              <span className="intro-icon"><School size={19} /></span>
+              <span className="intro-icon">
+                <School size={19} />
+              </span>
+
               <div>
                 <strong>Find your learning circle</strong>
                 <small>Connect with students on a similar journey.</small>
@@ -278,7 +310,10 @@ function RegisterPage() {
             </div>
 
             <div>
-              <span className="intro-icon"><Sparkles size={19} /></span>
+              <span className="intro-icon">
+                <Sparkles size={19} />
+              </span>
+
               <div>
                 <strong>Grow together</strong>
                 <small>Make learning more collaborative.</small>
@@ -298,15 +333,25 @@ function RegisterPage() {
               <span className="brand-mark">
                 <GraduationCap size={21} />
               </span>
-              <strong>skill<span>loop</span></strong>
+
+              <strong>
+                skill<span>loop</span>
+              </strong>
             </div>
 
             <div className="register-heading">
-              <span className="form-kicker">CREATE YOUR ACCOUNT</span>
+              <span className="form-kicker">
+                CREATE YOUR ACCOUNT
+              </span>
+
               <h2>Let's get you started.</h2>
-              <p>Set up your student profile in three simple steps.</p>
+
+              <p>
+                Set up your student profile in three simple steps.
+              </p>
             </div>
 
+            {/* Step progress */}
             <div className="step-progress">
               {[1, 2, 3].map((number) => (
                 <div className="progress-item" key={number}>
@@ -315,9 +360,16 @@ function RegisterPage() {
                       step >= number ? "active" : ""
                     }`}
                   >
-                    {step > number ? <Check size={16} /> : number}
+                    {step > number ? (
+                      <Check size={16} />
+                    ) : (
+                      number
+                    )}
                   </div>
-                  <span className={step >= number ? "active-label" : ""}>
+
+                  <span
+                    className={step >= number ? "active-label" : ""}
+                  >
                     {number === 1
                       ? "Account"
                       : number === 2
@@ -326,22 +378,34 @@ function RegisterPage() {
                   </span>
                 </div>
               ))}
+
               <div className="progress-line">
-                <span style={{ width: `${((step - 1) / 2) * 100}%` }} />
+                <span
+                  style={{
+                    width: `${((step - 1) / 2) * 100}%`,
+                  }}
+                />
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="register-form">
+            <form
+              onSubmit={handleSubmit}
+              className="register-form"
+            >
+              {/* STEP 1: ACCOUNT */}
               {step === 1 && (
                 <div className="step-content">
                   <h3>First, the basics.</h3>
+
                   <p className="step-description">
                     Tell us a little about yourself.
                   </p>
 
                   <label htmlFor="fullName">Full name</label>
+
                   <div className="input-wrap">
                     <UserRound size={18} />
+
                     <input
                       id="fullName"
                       type="text"
@@ -354,9 +418,13 @@ function RegisterPage() {
                     />
                   </div>
 
-                  <label htmlFor="register-email">University email</label>
+                  <label htmlFor="register-email">
+                    University email
+                  </label>
+
                   <div className="input-wrap">
                     <Mail size={18} />
+
                     <input
                       id="register-email"
                       type="email"
@@ -369,9 +437,13 @@ function RegisterPage() {
                     />
                   </div>
 
-                  <label htmlFor="register-password">Create password</label>
+                  <label htmlFor="register-password">
+                    Create password
+                  </label>
+
                   <div className="input-wrap">
                     <LockKeyhole size={18} />
+
                     <input
                       id="register-password"
                       type={showPassword ? "text" : "password"}
@@ -382,37 +454,60 @@ function RegisterPage() {
                       }
                       autoComplete="new-password"
                     />
-                    <button
-                      type="button"
-                      className="password-toggle"
-                      onClick={() => setShowPassword(!showPassword)}
-                      aria-label={showPassword ? "Hide password" : "Show password"}
-                    >
-                      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                    </button>
-                  </div>
 
-                  <label htmlFor="confirm-password">Confirm password</label>
-                  <div className="input-wrap">
-                    <LockKeyhole size={18} />
-                    <input
-                      id="confirm-password"
-                      type={showConfirmPassword ? "text" : "password"}
-                      placeholder="Enter your password again"
-                      value={formData.confirmPassword}
-                      onChange={(event) =>
-                        updateField("confirmPassword", event.target.value)
-                      }
-                      autoComplete="new-password"
-                    />
                     <button
                       type="button"
                       className="password-toggle"
                       onClick={() =>
-                        setShowConfirmPassword(!showConfirmPassword)
+                        setShowPassword((previous) => !previous)
                       }
                       aria-label={
-                        showConfirmPassword ? "Hide password" : "Show password"
+                        showPassword ? "Hide password" : "Show password"
+                      }
+                    >
+                      {showPassword ? (
+                        <EyeOff size={18} />
+                      ) : (
+                        <Eye size={18} />
+                      )}
+                    </button>
+                  </div>
+
+                  <label htmlFor="confirm-password">
+                    Confirm password
+                  </label>
+
+                  <div className="input-wrap">
+                    <LockKeyhole size={18} />
+
+                    <input
+                      id="confirm-password"
+                      type={
+                        showConfirmPassword ? "text" : "password"
+                      }
+                      placeholder="Enter your password again"
+                      value={formData.confirmPassword}
+                      onChange={(event) =>
+                        updateField(
+                          "confirmPassword",
+                          event.target.value
+                        )
+                      }
+                      autoComplete="new-password"
+                    />
+
+                    <button
+                      type="button"
+                      className="password-toggle"
+                      onClick={() =>
+                        setShowConfirmPassword(
+                          (previous) => !previous
+                        )
+                      }
+                      aria-label={
+                        showConfirmPassword
+                          ? "Hide password"
+                          : "Show password"
                       }
                     >
                       {showConfirmPassword ? (
@@ -425,16 +520,20 @@ function RegisterPage() {
                 </div>
               )}
 
+              {/* STEP 2: UNIVERSITY */}
               {step === 2 && (
                 <div className="step-content">
                   <h3>Where do you study?</h3>
+
                   <p className="step-description">
                     Help us connect you with students from your academic circle.
                   </p>
 
                   <label htmlFor="university">University</label>
+
                   <div className="input-wrap select-wrap">
                     <School size={18} />
+
                     <select
                       id="university"
                       value={formData.university}
@@ -442,21 +541,24 @@ function RegisterPage() {
                         updateField("university", event.target.value)
                       }
                     >
-                      <option value="Bright Future University">
-                        Bright Future University
+                      <option value="BrightFuture University">
+                        BrightFuture University
                       </option>
                     </select>
                   </div>
 
                   <label htmlFor="school">School / Faculty</label>
+
                   <div className="input-wrap select-wrap">
                     <BookOpen size={18} />
+
                     <select
                       id="school"
                       value={formData.school}
                       onChange={handleSchoolChange}
                     >
                       <option value="">Select your school</option>
+
                       {Object.keys(universityData).map((school) => (
                         <option value={school} key={school}>
                           {school}
@@ -465,9 +567,13 @@ function RegisterPage() {
                     </select>
                   </div>
 
-                  <label htmlFor="department">Department / Program</label>
+                  <label htmlFor="department">
+                    Department / Program
+                  </label>
+
                   <div className="input-wrap select-wrap">
                     <GraduationCap size={18} />
+
                     <select
                       id="department"
                       value={formData.department}
@@ -476,7 +582,10 @@ function RegisterPage() {
                       }
                       disabled={!formData.school}
                     >
-                      <option value="">Select your department</option>
+                      <option value="">
+                        Select your department
+                      </option>
+
                       {(universityData[formData.school] || []).map(
                         (department) => (
                           <option value={department} key={department}>
@@ -487,9 +596,13 @@ function RegisterPage() {
                     </select>
                   </div>
 
-                  <label htmlFor="semester">Current semester</label>
+                  <label htmlFor="semester">
+                    Current semester
+                  </label>
+
                   <div className="input-wrap select-wrap">
                     <BookOpen size={18} />
+
                     <select
                       id="semester"
                       value={formData.semester}
@@ -497,7 +610,10 @@ function RegisterPage() {
                         updateField("semester", event.target.value)
                       }
                     >
-                      <option value="">Select your semester</option>
+                      <option value="">
+                        Select your semester
+                      </option>
+
                       {semesterOptions.map((semester) => (
                         <option value={semester} key={semester}>
                           {semester}
@@ -512,13 +628,16 @@ function RegisterPage() {
                 </div>
               )}
 
+              {/* STEP 3: INTERESTS AND SKILLS */}
               {step === 3 && (
                 <div className="step-content">
                   <h3>What brings you here?</h3>
+
                   <p className="step-description">
                     Tell the community what you can teach and what you want to learn.
                   </p>
 
+                  {/* Teaching skills */}
                   <div className="skill-section">
                     <label htmlFor="teaching-skills">
                       <span>Skills I can teach</span>
@@ -536,14 +655,24 @@ function RegisterPage() {
                         onKeyDown={(event) => {
                           if (event.key === "Enter") {
                             event.preventDefault();
-                            addTag("teach", teachingInput, setTeachingInput);
+
+                            addTag(
+                              "teach",
+                              teachingInput,
+                              setTeachingInput
+                            );
                           }
                         }}
                       />
+
                       <button
                         type="button"
                         onClick={() =>
-                          addTag("teach", teachingInput, setTeachingInput)
+                          addTag(
+                            "teach",
+                            teachingInput,
+                            setTeachingInput
+                          )
                         }
                       >
                         Add
@@ -554,6 +683,7 @@ function RegisterPage() {
                       {formData.teachingSkills.map((skill) => (
                         <span className="skill-tag" key={skill}>
                           {skill}
+
                           <button
                             type="button"
                             onClick={() => removeTag("teach", skill)}
@@ -566,6 +696,7 @@ function RegisterPage() {
                     </div>
                   </div>
 
+                  {/* Learning interests */}
                   <div className="skill-section">
                     <label htmlFor="learning-interests">
                       <span>Topics I want to learn</span>
@@ -583,14 +714,24 @@ function RegisterPage() {
                         onKeyDown={(event) => {
                           if (event.key === "Enter") {
                             event.preventDefault();
-                            addTag("learn", learningInput, setLearningInput);
+
+                            addTag(
+                              "learn",
+                              learningInput,
+                              setLearningInput
+                            );
                           }
                         }}
                       />
+
                       <button
                         type="button"
                         onClick={() =>
-                          addTag("learn", learningInput, setLearningInput)
+                          addTag(
+                            "learn",
+                            learningInput,
+                            setLearningInput
+                          )
                         }
                       >
                         Add
@@ -599,8 +740,12 @@ function RegisterPage() {
 
                     <div className="selected-tags">
                       {formData.learningInterests.map((skill) => (
-                        <span className="skill-tag learning-tag" key={skill}>
+                        <span
+                          className="skill-tag learning-tag"
+                          key={skill}
+                        >
                           {skill}
+
                           <button
                             type="button"
                             onClick={() => removeTag("learn", skill)}
@@ -613,8 +758,10 @@ function RegisterPage() {
                     </div>
                   </div>
 
+                  {/* Teaching suggestions */}
                   <div className="suggestions">
-                    <span>Some ideas to get started</span>
+                    <span>Suggested skills you can teach</span>
+
                     <div className="suggestion-list">
                       {skillSuggestions.map((skill) => (
                         <button
@@ -625,28 +772,70 @@ function RegisterPage() {
                               ? "suggestion selected"
                               : "suggestion"
                           }
-                          onClick={() => toggleSuggestion(skill)}
+                          onClick={() =>
+                            toggleSuggestion("teach", skill)
+                          }
                         >
                           {formData.teachingSkills.includes(skill) ? (
                             <Check size={13} />
                           ) : (
                             "+"
                           )}
+
                           {skill}
                         </button>
                       ))}
                     </div>
-                    <small>
-                      Suggestions add to your teaching skills. You can also type
-                      your own interests above.
-                    </small>
+                  </div>
+
+                  {/* Learning suggestions */}
+                  <div className="suggestions">
+                    <span>Suggested topics you want to learn</span>
+
+                    <div className="suggestion-list">
+                      {skillSuggestions.map((skill) => (
+                        <button
+                          type="button"
+                          key={skill}
+                          className={
+                            formData.learningInterests.includes(skill)
+                              ? "suggestion selected"
+                              : "suggestion"
+                          }
+                          onClick={() =>
+                            toggleSuggestion("learn", skill)
+                          }
+                        >
+                          {formData.learningInterests.includes(skill) ? (
+                            <Check size={13} />
+                          ) : (
+                            "+"
+                          )}
+
+                          {skill}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
               )}
 
-              {error && <p className="form-message">{error}</p>}
+              {/* Error message */}
+              {error && (
+                <p className="form-message" role="alert">
+                  {error}
+                </p>
+              )}
 
+              {/* Navigation buttons */}
               <div className="step-actions">
+
+                {successMessage && (
+  <p className="form-success-message">
+    <Check size={16} />
+    {successMessage}
+  </p>
+)} 
                 {step > 1 && (
                   <button
                     type="button"
@@ -669,7 +858,7 @@ function RegisterPage() {
                   </button>
                 ) : (
                   <button type="submit" className="auth-submit">
-                    Create account
+                    Complete registration
                     <ArrowRight size={18} />
                   </button>
                 )}

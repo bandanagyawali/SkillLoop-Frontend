@@ -1,6 +1,5 @@
-
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
@@ -11,19 +10,27 @@ import {
   Mail,
   Sparkles,
 } from "lucide-react";
+
+import { useAuth } from "../context/AuthContext";
 import "../styles/auth.css";
 
 function LoginPage() {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
+
   const [error, setError] = useState("");
 
   function handleChange(event) {
     const { name, value } = event.target;
+
     setFormData((previous) => ({
       ...previous,
       [name]: value,
@@ -39,9 +46,18 @@ function LoginPage() {
       return;
     }
 
-    setError(
-      "Your login form is ready. Backend authentication will be connected next."
+    const result = login(
+      formData.email,
+      formData.password,
+      rememberMe
     );
+
+    if (!result.success) {
+      setError(result.error);
+      return;
+    }
+
+    navigate("/dashboard", { replace: true });
   }
 
   return (
@@ -51,7 +67,9 @@ function LoginPage() {
           <span className="brand-mark">
             <GraduationCap size={22} />
           </span>
-          <span>skill<span>loop</span></span>
+          <span>
+            skill<span>loop</span>
+          </span>
         </Link>
 
         <Link to="/" className="back-home">
@@ -91,6 +109,7 @@ function LoginPage() {
                 <span>SM</span>
                 <span>+</span>
               </div>
+
               <div>
                 <strong>Learn together.</strong>
                 <small>Grow beyond the classroom.</small>
@@ -110,19 +129,27 @@ function LoginPage() {
               <span className="brand-mark">
                 <GraduationCap size={21} />
               </span>
-              <strong>skill<span>loop</span></strong>
+              <strong>
+                skill<span>loop</span>
+              </strong>
             </div>
 
             <span className="form-kicker">WELCOME BACK</span>
+
             <h2>Good to see you again.</h2>
+
             <p className="form-description">
               Sign in to continue learning and sharing.
             </p>
 
             <form onSubmit={handleSubmit} className="auth-form">
-              <label htmlFor="login-email">University email</label>
+              <label htmlFor="login-email">
+                University email
+              </label>
+
               <div className="input-wrap">
                 <Mail size={18} />
+
                 <input
                   id="login-email"
                   type="email"
@@ -135,7 +162,10 @@ function LoginPage() {
               </div>
 
               <div className="label-row">
-                <label htmlFor="login-password">Password</label>
+                <label htmlFor="login-password">
+                  Password
+                </label>
+
                 <a href="mailto:support@skillloop.example?subject=Password%20reset">
                   Forgot password?
                 </a>
@@ -143,6 +173,7 @@ function LoginPage() {
 
               <div className="input-wrap">
                 <LockKeyhole size={18} />
+
                 <input
                   id="login-password"
                   type={showPassword ? "text" : "password"}
@@ -152,13 +183,20 @@ function LoginPage() {
                   onChange={handleChange}
                   autoComplete="current-password"
                 />
+
                 <button
                   type="button"
                   className="password-toggle"
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={
+                    showPassword ? "Hide password" : "Show password"
+                  }
                 >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  {showPassword ? (
+                    <EyeOff size={18} />
+                  ) : (
+                    <Eye size={18} />
+                  )}
                 </button>
               </div>
 
@@ -166,12 +204,16 @@ function LoginPage() {
                 <input
                   type="checkbox"
                   checked={rememberMe}
-                  onChange={(event) => setRememberMe(event.target.checked)}
+                  onChange={(event) =>
+                    setRememberMe(event.target.checked)
+                  }
                 />
                 <span>Remember me</span>
               </label>
 
-              {error && <p className="form-message">{error}</p>}
+              {error && (
+                <p className="form-message">{error}</p>
+              )}
 
               <button type="submit" className="auth-submit">
                 Sign in
